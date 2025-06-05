@@ -1,0 +1,266 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100%;
+    background-color: #f2f4f8;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 35px 40px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.logo {
+    height: 35px;
+
+}
+
+.navbar-link {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.navbar-link a {
+    color: black;
+    text-decoration: none;
+}
+
+.navbar-link a:hover {
+    color: turquoise;
+    transition: color 0.3s;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-toggle {
+  color: black;
+  cursor: pointer;
+  text-align: center;
+}
+
+.dropdown-toggle:hover {
+    color: black;
+    text-decoration: none;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: white;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
+    z-index: 1;
+    margin-top: 20px;
+    min-width: 200px;
+}
+
+.dropdown-menu a {
+    color: black;
+    padding: 15px 20px;
+    text-decoration: none;
+    display: block;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.dropdown-menu a:hover {
+    background-color: turquoise;
+    color: white;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    margin: 40px auto;
+    padding: 40px;
+    gap: 40px;
+    max-width: 1200px;
+}
+
+.content {
+    flex: 1 1 50%;
+}
+
+.content h1 {
+    font-size: 2rem;
+    color: black;
+    margin-bottom: 20px;
+}
+
+.content p {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.content hr {
+    margin: 20px 0;
+    border: none;
+    border-top: 1px solid #ccc;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+ul li {
+    margin-bottom: 10px;
+    list-style-type: '✦ ';
+    line-height: 1.6;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 20px;
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.button:hover {
+    background-color: #0056b3;
+}
+
+.image-container {
+    flex: 1 1 40%;
+    max-width: 500px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.image-container img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+}
+
+.detail-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 40px auto;
+  max-width: 1200px;
+}
+
+.detail-separator hr {
+  flex: 1;
+  height: 1px;
+  background-color: #ccc;
+  border: none;
+}
+
+.detail-separator h2 {
+  font-weight: bold;
+  color: black;
+  white-space: nowrap;
+}
+
+.info-section {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin: 40px auto;
+    padding: 40px;
+    gap: 40px;
+    max-width: 1200px;
+    background-color: white;
+    border-radius: 12px;
+    box-sizing: border-box;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.info-column {
+    flex: 1 1 30%;
+    min-width: 280px;
+    box-sizing: border-box;
+}
+
+.info-column h3 {
+    font-size: 1.2rem;
+    color: black;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.info-column ul {
+    padding-left: 15px;
+    margin: 0;
+    color: black;
+}
+
+.info-column ul li {
+    line-height: 1.8;
+}
+
+.info-column:nth-child(2) {
+    margin-left: 32px;
+}
+
+.footer {
+    background-color: #032C4A;
+    color: white;
+    padding: 2rem 0 0.6rem;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    width: 100%;
+    margin: 0;
+    padding: 0 2rem 1.5rem;
+}
+
+.footer-left {
+    max-width: 50%;
+    text-align: left;
+}
+
+.footer-right {
+    max-width: 50%;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-title {
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: white;
+}
+
+.footer-divider {
+    border: none;
+    border-top: 1px solid white;
+    margin: 1.2rem auto 0.6rem;
+    width: 100%;
+}
+
+.footer-copy {
+    text-align: center;
+    color: white;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+}

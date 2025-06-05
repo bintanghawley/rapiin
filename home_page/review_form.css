@@ -1,0 +1,78 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f2f4f8;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    text-align: center;
+    margin-top: 30px;
+    color: #333;
+}
+
+form {
+    width: 90%;
+    max-width: 600px;
+    background-color: white;
+    padding: 25px 30px;
+    margin: 30px auto;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+label {
+    margin-top: 15px;
+    font-weight: 600;
+    color: #555;
+}
+
+input[type="number"],
+textarea {
+    margin-top: 5px;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 100%;
+    resize: vertical;
+    transition: border-color 0.3s;
+}
+
+input[type="number"]:focus,
+textarea:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+#button,
+.button {
+    margin-top: 25px;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#button {
+    background-color: #007bff;
+    color: white;
+}
+
+#button:hover {
+    background-color: #0056b3;
+}
+
+.button {
+    text-decoration: none;
+    background-color: #6c757d;
+    color: white;
+    display: inline-block;
+    text-align: center;
+}
+
+.button:hover {
+    background-color: #5a6268;
+}

@@ -1,0 +1,194 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100%;
+    background-color: #f2f4f8;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 35px 40px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.logo {
+    height: 35px;
+
+}
+
+.navbar-link {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.navbar-link a {
+    color: black;
+    text-decoration: none;
+}
+
+.navbar-link a:hover {
+    color: turquoise;
+    transition: color 0.3s;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-toggle {
+  color: black;
+  cursor: pointer;
+  text-align: center;
+}
+
+.dropdown-toggle:hover {
+    color: black;
+    text-decoration: none;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: white;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
+    z-index: 1;
+    margin-top: 20px;
+    min-width: 200px;
+}
+
+.dropdown-menu a {
+    color: black;
+    padding: 15px 20px;
+    text-decoration: none;
+    display: block;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.dropdown-menu a:hover {
+    background-color: turquoise;
+    color: white;
+}
+
+.button-container {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.button {
+    display: inline-block;
+    background-color: #007bff;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.button:hover {
+    background-color: #0056b3;
+}
+
+.ulasan-list {
+    width: 90%;
+    max-width: 700px;
+    margin: 30px auto;
+    background-color: white;
+    padding: 20px 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.ulasan-item {
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+}
+
+.ulasan-item:last-child {
+    border-bottom: none;
+}
+
+.nama-user {
+    font-weight: 700;
+    color: #333;
+}
+
+.tanggal-ulasan {
+    font-size: 0.85rem;
+    color: #666;
+    margin-left: 10px;
+}
+
+.rating {
+    margin-top: 5px;
+    color: #ff9800;
+    font-weight: bold;
+}
+
+.komentar {
+    margin-top: 8px;
+    font-size: 1rem;
+    color: #444;
+}
+
+.footer {
+    background-color: #032C4A;
+    color: white;
+    padding: 2rem 0 0.6rem;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    width: 100%;
+    margin: 0;
+    padding: 0 2rem 1.5rem;
+}
+
+.footer-left {
+    max-width: 50%;
+    text-align: left;
+}
+
+.footer-right {
+    max-width: 50%;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-title {
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: white;
+}
+
+.footer-divider {
+    border: none;
+    border-top: 1px solid white;
+    margin: 1.2rem auto 0.6rem;
+    width: 100%;
+}
+
+.footer-copy {
+    text-align: center;
+    color: white;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+}
