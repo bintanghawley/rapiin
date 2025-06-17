@@ -22,7 +22,6 @@ html {
 
 .logo {
     height: 35px;
-
 }
 
 .navbar-link {
@@ -47,9 +46,9 @@ html {
 }
 
 .dropdown-toggle {
-  color: black;
-  cursor: pointer;
-  text-align: center;
+    color: black;
+    cursor: pointer;
+    text-align: center;
 }
 
 .dropdown-toggle:hover {
@@ -77,9 +76,39 @@ html {
     transition: background-color 0.3s, color 0.3s;
 }
 
-.dropdown-menu a:hover {
+.user-dropdown .dropdown-menu {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
+.user-dropdown .dropdown-menu a {
+    background-color: white;
+    color: black;
+    padding: 8px 14px;
+    font-size: 14px;
+}
+
+.user-dropdown .dropdown-menu a:hover {
+    background-color: #0056b3;
+    color: white;
+}
+
+.layanan-dropdown .dropdown-menu a:hover {
     background-color: turquoise;
     color: white;
+}
+
+.layanan-dropdown .dropdown-toggle.active .label,
+.layanan-dropdown .dropdown-toggle.active .arrow {
+    color: turquoise;
+    transition: color 0.3s ease;
+}
+
+.user-dropdown .dropdown-toggle.active .label,
+.user-dropdown .dropdown-toggle.active .arrow {
+    color: #007bff;
+    transition: color 0.3s ease;
 }
 
 .content {
@@ -106,6 +135,14 @@ html {
 
 .content .bold {
     font-weight: bold;
+}
+
+.last-updated {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: #555;
+    text-align: right;
+    font-style: italic;
 }
 
 .footer {
@@ -141,6 +178,9 @@ html {
     margin-bottom: 0.5rem;
     font-weight: bold;
     color: white;
+    padding: 8px 0;
+    border-bottom: 1px solid #e2e8f0;
+    width: fit-content;
 }
 
 .footer-divider {

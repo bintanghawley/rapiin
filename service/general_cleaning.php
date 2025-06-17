@@ -11,8 +11,8 @@ if (!$data) {
     echo "Layanan tidak ditemukan.";
     exit;
 }
-
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -29,15 +29,15 @@ if (!$data) {
         <nav class="navbar-link">
             <a href="../home_page/home.php">Beranda</a>
             <a href="../home_page/about_us.php">Tentang Kami</a>
-            <div class="dropdown">
-                <span class="dropdown-toggle">
-                    Layanan <span class="arrow">▾</span>
+            <div class="dropdown layanan-dropdown">
+                <span class="dropdown-toggle" id="dropdownToggle">
+                    <span class="label">Layanan</span> <span id="arrow" class="arrow">▾</span>
                 </span>
-                <div class="dropdown-menu" style="display: none;">
+                <div class="dropdown-menu" id="layananMenu">
                     <?php
                     $query = mysqli_query($conn, "SELECT * FROM layanan");
                     while ($row = mysqli_fetch_array($query)) {
-                        echo '<a href="../service/' . strtolower(str_replace(' ', '_', $row['nama_layanan'])) . '.php">' . $row['nama_layanan'] . '</a>';
+                        echo '<a href="../service/' . strtolower(str_replace(" ", "_", $row["nama_layanan"])) . '.php">' . $row["nama_layanan"] . '</a>';
                     }
                     ?>
                 </div>
@@ -45,11 +45,18 @@ if (!$data) {
             <a href="../home_page/term_condition.php">Syarat & Ketentuan</a>
             <a href="../home_page/review.php">Ulasan</a>
             <?php if (isset($_SESSION['email'])): ?>
-                <a href="#">Halo, <?= $_SESSION['nama_pengguna'] ?>!</a>
-                <a href="../crud/logout.php">Logout</a>
+                <div class="dropdown user-dropdown">
+                    <span class="dropdown-toggle" id="userToggle">
+                        <span class="label">Halo, <?= $_SESSION['nama_pengguna'] ?>!</span>
+                        <span id="userArrow" class="arrow">▾</span>
+                    </span>
+                    <div class="dropdown-menu" id="userMenu">
+                        <a href="../crud/profile.php">Profil</a>
+                        <a href="../crud/logout.php" onclick="return confirm('Yakin ingin logout?')">Logout</a>
+                    </div>
+                </div>
             <?php else: ?>
-                <a href="../form/register.php">Daftar</a>
-                <a href="../form/login.php">Masuk</a>
+                <a href="../form/login.php">Bergabung!</a>
             <?php endif; ?>
         </nav>
     </header>
@@ -65,10 +72,10 @@ if (!$data) {
                 <li>Peralatan lengkap.</li>
                 <li>Tenaga kerja berpengalaman dan terpercaya.</li>
             </ul>
-            <a href="../order/order_information.php" class="button">Pesan Sekarang</a>
+            <a href="../order/order_form.php" class="button">Pesan Sekarang</a>
         </div>
         <div class="image-container">
-            <img src="<?= $data['gambar'] ?>" alt="<?= $data['nama_layanan'] ?>">
+            <img src="../crud/uploads/<?= $data['gambar'] ?>" alt="<?= $data['nama_layanan'] ?>">
         </div>
     </div>
 
@@ -119,7 +126,7 @@ if (!$data) {
                     rumah, apartemen, kantor maupun tempat usaha Anda.</li>
                 <li>Tidak diperuntukkan bagi rumah paska renovasi, banjir dan rumah yang sudah lama tidak ditempati.
                 </li>
-                <li>Jam operasional mulai pukul 08.00 – 19.00 WIB. Pukul 19.00 WIB adalah last order untuk 2 jam,
+                <li>Jam operasional mulai pukul 08.00 - 19.00 WIB. Pukul 19.00 WIB adalah last order untuk 2 jam,
                     berakhir pada pukul 21.00 WIB.</li>
             </ul>
         </div>

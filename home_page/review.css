@@ -4,11 +4,11 @@
     box-sizing: border-box;
 }
 
-body,
-html {
+html,
+body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    height: 100%;
     background-color: #f2f4f8;
+    height: 100%;
 }
 
 .navbar {
@@ -22,7 +22,6 @@ html {
 
 .logo {
     height: 35px;
-
 }
 
 .navbar-link {
@@ -47,9 +46,9 @@ html {
 }
 
 .dropdown-toggle {
-  color: black;
-  cursor: pointer;
-  text-align: center;
+    color: black;
+    cursor: pointer;
+    text-align: center;
 }
 
 .dropdown-toggle:hover {
@@ -77,35 +76,104 @@ html {
     transition: background-color 0.3s, color 0.3s;
 }
 
-.dropdown-menu a:hover {
+.user-dropdown .dropdown-menu {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
+.user-dropdown .dropdown-menu a {
+    background-color: white;
+    color: black;
+    padding: 8px 14px;
+    font-size: 14px;
+}
+
+.user-dropdown .dropdown-menu a:hover {
+    background-color: #0056b3;
+    color: white;
+}
+
+.layanan-dropdown .dropdown-menu a:hover {
     background-color: turquoise;
     color: white;
 }
 
-.button-container {
-    text-align: center;
-    margin-top: 30px;
+.layanan-dropdown .dropdown-toggle.active .label,
+.layanan-dropdown .dropdown-toggle.active .arrow {
+    color: turquoise;
+    transition: color 0.3s ease;
 }
 
-.button {
-    display: inline-block;
+.user-dropdown .dropdown-toggle.active .label,
+.user-dropdown .dropdown-toggle.active .arrow {
+    color: #007bff;
+    transition: color 0.3s ease;
+}
+
+.review-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 40px 20px;
+    flex-wrap: wrap;
+}
+
+.form-section {
+    background-color: white;
+    padding: 20px 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 400px;
+    max-width: 100%;
+}
+
+.form-section h2 {
+    margin-bottom: 15px;
+    color: #333;
+    text-align: center;
+}
+
+.form-section form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-section label {
+    margin-top: 10px;
+    font-weight: 600;
+    color: #444;
+}
+
+.form-section input,
+.form-section textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-top: 5px;
+    resize: vertical;
+}
+
+.form-section button {
+    margin-top: 20px;
     background-color: #007bff;
     color: white;
-    padding: 10px 18px;
+    padding: 10px;
+    border: none;
     border-radius: 6px;
-    text-decoration: none;
+    cursor: pointer;
     font-weight: 600;
     transition: background-color 0.3s;
 }
 
-.button:hover {
+.form-section button:hover {
     background-color: #0056b3;
 }
 
 .ulasan-list {
-    width: 90%;
+    flex: 1;
     max-width: 700px;
-    margin: 30px auto;
     background-color: white;
     padding: 20px 25px;
     border-radius: 10px;
@@ -144,6 +212,37 @@ html {
     color: #444;
 }
 
+.button {
+    display: inline-block;
+    background-color: #007bff;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.button:hover {
+    background-color: #0056b3;
+}
+
+.ulasan-layanan {
+    font-size: 0.9em;
+    color: #555;
+    margin: 4px 0;
+}
+
+.form-section select {
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-top: 5px;
+    font-family: inherit;
+    font-size: 1rem;
+    background-color: white;
+}
+
 .footer {
     background-color: #032C4A;
     color: white;
@@ -155,19 +254,16 @@ html {
     justify-content: space-between;
     align-items: flex-start;
     flex-wrap: wrap;
-    width: 100%;
-    margin: 0;
     padding: 0 2rem 1.5rem;
 }
 
-.footer-left {
+.footer-left,
+.footer-right {
     max-width: 50%;
     text-align: left;
 }
 
 .footer-right {
-    max-width: 50%;
-    text-align: left;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -177,6 +273,9 @@ html {
     margin-bottom: 0.5rem;
     font-weight: bold;
     color: white;
+    padding: 8px 0;
+    border-bottom: 1px solid #e2e8f0;
+    width: fit-content;
 }
 
 .footer-divider {

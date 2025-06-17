@@ -16,17 +16,20 @@ if (mysqli_num_rows($result) > 0) {
     $_SESSION['peran'] = $user['peran'];
     $_SESSION['id_pengguna'] = $user['id_pengguna'];
 
+    echo "<script>
+        alert('Anda berhasil login!');
+    ";
+
     if ($user['peran'] == 'Admin') {
-        header("location: ../crud/admin_panel.php");
-        exit();
+        echo "window.location.href = '../crud/admin_panel.php';";
     } else if ($user['peran'] == 'Karyawan') {
-        header("location: ../crud/staff_panel.php");
-        exit();
+        echo "window.location.href = '../crud/staff_panel.php';";
     } else if ($user['peran'] == 'Pelanggan') {
-        header("location: ../home_page/home.php");
-        exit();
+        echo "window.location.href = '../home_page/home.php';";
     }
 
+    echo "</script>";
+    exit();
 } else {
     echo "<script>alert('Email atau password salah!'); window.location.href='login.php';</script>";
     exit();

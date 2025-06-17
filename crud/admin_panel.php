@@ -2,7 +2,27 @@
 session_start();
 include 'connection.php';
 
+if (!isset($_SESSION['peran'])) {
+    header("Location: ../form/login.php");
+    exit();
+}
+
+$peran = $_SESSION['peran'];
 $id_pengguna = isset($_SESSION['id_pengguna']) ? $_SESSION['id_pengguna'] : '';
+
+if (isset($_GET['id_pengguna'])) {
+    $id = $_GET['id_pengguna'];
+
+    $conn->query("DELETE FROM ulasan WHERE id_pengguna = $id");
+
+    $sql = "DELETE FROM pengguna WHERE id_pengguna = $id";
+    if ($conn->query($sql) === TRUE) {
+        header('location: admin_panel.php');
+        exit();
+    } else {
+        echo "Error: " . $conn->error;
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -23,15 +43,24 @@ $id_pengguna = isset($_SESSION['id_pengguna']) ? $_SESSION['id_pengguna'] : '';
             </div>
             <nav class="menu">
                 <a href="profile.php" class="menu-item">Profil</a>
-                <a href="admin_panel.php" class="menu-item">Pengguna</a>
-                <a href="city_panel.php" class="menu-item">Kota</a>
+
+                <?php if ($_SESSION['peran'] == 'Admin'): ?>
+                    <a href="admin_panel.php" class="menu-item">Panel Pengguna</a>
+                    <a href="service_panel.php" class="menu-item">Panel Layanan</a>
+                    <a href="city_panel.php" class="menu-item">Panel Kota</a>
+                    <a href="staff_panel.php" class="menu-item">Kelola Pesanan</a>
+
+                <?php elseif ($_SESSION['peran'] == 'Karyawan'): ?>
+                    <a href="staff_panel.php" class="menu-item">Kelola Pesanan</a>
+
+                <?php elseif ($_SESSION['peran'] == 'Pelanggan'): ?>
+                    <a href="order_information.php" class="menu-item"> Detail Pesanan</a>
+                <?php endif; ?>
             </nav>
         </aside>
 
-        <!-- Main Content -->
         <main class="main-content">
             <h1>Data Pengguna</h1>
-            <a class="button" href="../home_page/home.php">Beranda</a>
             <a class="button" href="add.php">Tambah Data</a>
             <br><br>
             <table>
@@ -63,7 +92,7 @@ $id_pengguna = isset($_SESSION['id_pengguna']) ? $_SESSION['id_pengguna'] : '';
                             <td>
                                 <a href='edit.php?id={$row['id_pengguna']}' class='edit-button'>✏️</a>
                                 <br>
-                                <a href='delete.php?id={$row['id_pengguna']}' class='delete-button'>🗑️</a>
+                                <a href='admin_panel.php?id_pengguna={$row['id_pengguna']}' class='delete-button' onclick='return confirm(\"Apakah Anda yakin ingin menghapus data ini?\")'>🗑️</a>
                             </td>
                         </tr>";
                     }

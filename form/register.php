@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar</title>
+    <title>Form</title>
     <link rel="stylesheet" href="register.css">
 </head>
 
@@ -32,26 +32,30 @@
             </select>
         </div>
 
-            <div class="form">
-                <label>Password</label>
-                <input type="password" id="password" name="password" required placeholder="Masukan password">
-            </div>
+        <div class="form">
+            <label>Password</label>
+            <input type="password" id="password" name="password" required placeholder="Masukan password">
+        </div>
 
-            <div class="form">
-                <label>Konfirmasi Password</label>
-                <input type="password" id="konfirmasi_password" name="konfirmasi_password" required
-                    placeholder="Masukan ulang password">
-            </div>
+        <div class="form">
+            <label>Konfirmasi Password</label>
+            <input type="password" id="konfirmasi_password" name="konfirmasi_password" required
+                placeholder="Masukan ulang password">
+        </div>
 
-            <div class="form">
-                <input type="checkbox" onclick="showHide()"> Tampilkan Password
-            </div>
+        <div class="form">
+            <input type="checkbox" onclick="showHide()"> Tampilkan Password
+        </div>
 
-            <button type="submit" id="button">Daftar</button>
+        <button type="submit" id="button">Daftar</button>
 
-            <div class="login-link">
-                Sudah punya akun? <a href="login.php">Login</a>
-            </div>
+        <div class="back-home">
+            <a href="../home_page/home.php">← Kembali ke Beranda</a>
+        </div>
+
+        <div class="login-link">
+            Sudah punya akun? <a href="login.php">Login</a>
+        </div>
     </form>
     <script src="password_match.js"></script>
     <script src="show_hide.js"></script>

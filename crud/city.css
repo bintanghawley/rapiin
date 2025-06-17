@@ -11,7 +11,7 @@ h1 {
     color: #333;
 }
 
-form {
+.main-content {
     width: 90%;
     max-width: 600px;
     background-color: white;
@@ -21,58 +21,63 @@ form {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
 }
 
+form {
+    display: flex;
+    flex-direction: column;
+}
+
 label {
     margin-top: 15px;
     font-weight: 600;
     color: #555;
 }
 
-input[type="number"],
-textarea {
+input[type="text"] {
     margin-top: 5px;
     padding: 10px;
     font-size: 16px;
     border: 1px solid #ccc;
     border-radius: 6px;
-    width: 100%;
-    resize: vertical;
     transition: border-color 0.3s;
 }
 
-input[type="number"]:focus,
-textarea:focus {
+input:focus {
     border-color: #007bff;
     outline: none;
 }
 
-#button,
-.button {
+.button-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
     margin-top: 25px;
+}
+
+.button-submit,
+.button-back {
     padding: 10px 15px;
     font-size: 16px;
     border: none;
     border-radius: 6px;
     cursor: pointer;
     transition: background-color 0.3s;
-}
-
-#button {
-    background-color: #007bff;
+    text-decoration: none;
+    text-align: center;
     color: white;
 }
 
-#button:hover {
+.button-submit {
+    background-color: #007bff;
+}
+
+.button-submit:hover {
     background-color: #0056b3;
 }
 
-.button {
-    text-decoration: none;
+.button-back {
     background-color: #6c757d;
-    color: white;
-    display: inline-block;
-    text-align: center;
 }
 
-.button:hover {
+.button-back:hover {
     background-color: #5a6268;
 }

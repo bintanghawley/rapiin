@@ -1,6 +1,10 @@
 <?php
 session_start();
 include '../crud/connection.php';
+
+$query = "SELECT isi, terakhir_diperbarui FROM syarat_ketentuan WHERE id_syarat = 1";
+$result = mysqli_query($conn, $query);
+$data = mysqli_fetch_assoc($result);
 ?>
 
 <!DOCTYPE html>
@@ -19,15 +23,15 @@ include '../crud/connection.php';
         <nav class="navbar-link">
             <a href="home.php">Beranda</a>
             <a href="about_us.php">Tentang Kami</a>
-            <div class="dropdown">
-                <span class="dropdown-toggle">
-                    Layanan <span class="arrow">▾</span>
+            <div class="dropdown layanan-dropdown">
+                <span class="dropdown-toggle" id="dropdownToggle">
+                    <span class="label">Layanan</span> <span id="arrow" class="arrow">▾</span>
                 </span>
-                <div class="dropdown-menu" style="display: none;">
+                <div class="dropdown-menu" id="layananMenu">
                     <?php
                     $query = mysqli_query($conn, "SELECT * FROM layanan");
                     while ($row = mysqli_fetch_array($query)) {
-                        echo '<a href="../service/' . strtolower(str_replace(' ', '_', $row['nama_layanan'])) . '.php">' . $row['nama_layanan'] . '</a>';
+                        echo '<a href="../service/' . strtolower(str_replace(" ", "_", $row["nama_layanan"])) . '.php">' . $row["nama_layanan"] . '</a>';
                     }
                     ?>
                 </div>
@@ -35,39 +39,27 @@ include '../crud/connection.php';
             <a href="term_condition.php">Syarat & Ketentuan</a>
             <a href="review.php">Ulasan</a>
             <?php if (isset($_SESSION['email'])): ?>
-                <a href="#">Halo, <?= $_SESSION['nama_pengguna'] ?>!</a>
-                <a href="../crud/logout.php">Logout</a>
+                <div class="dropdown user-dropdown">
+                    <span class="dropdown-toggle" id="userToggle">
+                        <span class="label">Halo, <?= $_SESSION['nama_pengguna'] ?>!</span>
+                        <span id="userArrow" class="arrow">▾</span>
+                    </span>
+                    <div class="dropdown-menu" id="userMenu">
+                        <a href="../crud/profile.php">Profil</a>
+                        <a href="../crud/logout.php" onclick="return confirm('Yakin ingin logout?')">Logout</a>
+                    </div>
+                </div>
             <?php else: ?>
-                <a href="../form/register.php">Daftar</a>
-                <a href="../form/login.php">Masuk</a>
+                <a href="../form/login.php">Bergabung!</a>
             <?php endif; ?>
         </nav>
     </header>
 
     <div class="content">
-        <p>Rapiin adalah perusahan penyedia layanan kebersihan cleaning service panggilan yang menyediakan solusi
-            masalah kebersihan secara tepat, cepat, mudah dan terpercaya. Segala bentuk pesanan bisa dipesan. Namun jika
-            ada permintaan khusus, bisa langsung menghubungi Customers Service di nomer <span
-                class="bold">0812-3022-0688.</span> Jika pesanan dibatalkan setelah cleaner kami telah pergi ke rumah
-            pelanggan, konsumen akan dikenakan biaya pembatalan sebesar <span class="bold">Rp. 20.000,-</span> (dua
-            puluh ribu Rupiah).</p>
+        <?= $data['isi']; ?>
 
-        <p>Untuk klaim barang yang hilang, konsumen <span class="bold">diwajibkan</span> untuk menyajikan dokumen
-            kerugian, seperti:</p>
-
-        <ul>
-            <li>Surat klaim kerugian yang dikeluarkan oleh polisi setempat sebagai bukti.</li>
-            <li>Faktur barang yang dibeli dan/atau harga pasar yang dikutip sesuai dengan tanggal kerusakan/kerugian
-                yang dilaporkan dari pemimpin pasar e-commerce yang relevan di Indonesia.</li>
-        </ul>
-
-        <p>Rapiin tidak dapat mengganti klaim konsumen, jika konsumen tidak dapat memenuhi persyaratan dokumentasi
-            lengkap. Konsumen harus melaporkan kasus kerusakan/kehilangan properti ke <span class="bold">Call Center
-                Rapiin</span> di <span class="bold">0812-3022-0688</span> dalam waktu 24 jam setelah layanan selesai.
-            Konsumen akan dikenakan biaya administrasi sebesar <span class="bold">Rp. 100.000.-</span> (seratus ilma
-            puluh ribu Rupiah) untuk setiap klaim yang diajukan.</p>
-
-        <p>Syarat dan ketentuan dapat berubah sewaktu-waktu tanga pembertiahuan terlebih dahulu.</p>
+        <p class="last-updated">Terakhir diperbarui: <?= date('d F Y, H:i', strtotime($data['terakhir_diperbarui'])); ?>
+        </p>
     </div>
 
     <footer class="footer">

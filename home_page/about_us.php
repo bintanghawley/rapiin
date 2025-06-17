@@ -14,21 +14,20 @@ include '../crud/connection.php';
 </head>
 
 <body>
-        <header class="navbar">
+    <header class="navbar">
         <img src="logo.png" alt="Logo Website" class="logo" />
         <nav class="navbar-link">
             <a href="home.php">Beranda</a>
             <a href="about_us.php">Tentang Kami</a>
-            <div class="dropdown">
-                <span class="dropdown-toggle">
-                    Layanan <span class="arrow">▾</span>
+            <div class="dropdown layanan-dropdown">
+                <span class="dropdown-toggle" id="dropdownToggle">
+                    <span class="label">Layanan</span> <span id="arrow" class="arrow">▾</span>
                 </span>
-                <div class="dropdown-menu" style="display: none;">
-                    <?php 
+                <div class="dropdown-menu" id="layananMenu">
+                    <?php
                     $query = mysqli_query($conn, "SELECT * FROM layanan");
-                    while ($row = mysqli_fetch_array($query))
-                    {
-                        echo '<a href="../service/' . strtolower(str_replace(' ', '_', $row['nama_layanan'])) . '.php">' . $row['nama_layanan'] . '</a>';
+                    while ($row = mysqli_fetch_array($query)) {
+                        echo '<a href="../service/' . strtolower(str_replace(" ", "_", $row["nama_layanan"])) . '.php">' . $row["nama_layanan"] . '</a>';
                     }
                     ?>
                 </div>
@@ -36,11 +35,18 @@ include '../crud/connection.php';
             <a href="term_condition.php">Syarat & Ketentuan</a>
             <a href="review.php">Ulasan</a>
             <?php if (isset($_SESSION['email'])): ?>
-                <a href="#">Halo, <?= $_SESSION['nama_pengguna'] ?>!</a>
-                <a href="../crud/logout.php">Logout</a>
+                <div class="dropdown user-dropdown">
+                    <span class="dropdown-toggle" id="userToggle">
+                        <span class="label">Halo, <?= $_SESSION['nama_pengguna'] ?>!</span>
+                        <span id="userArrow" class="arrow">▾</span>
+                    </span>
+                    <div class="dropdown-menu" id="userMenu">
+                        <a href="../crud/profile.php">Profil</a>
+                        <a href="../crud/logout.php" onclick="return confirm('Yakin ingin logout?')">Logout</a>
+                    </div>
+                </div>
             <?php else: ?>
-                <a href="../form/register.php">Daftar</a>
-                <a href="../form/login.php">Masuk</a>
+                <a href="../form/login.php">Bergabung!</a>
             <?php endif; ?>
         </nav>
     </header>
@@ -69,13 +75,14 @@ include '../crud/connection.php';
                 dan komprehensif untuk mencetak tenaga kerja yang handal, berintegritas dan profesional Menyediakan
                 peralatan yang memadai sebagai sarana pendukung kegiatan serta mengembangkan kerjasama yang baik dan
                 saling menguntungkan.</p>
+
         </div>
         <div class="image-wrapper">
             <img src="about_us.jpg" class="side-image" alt="Cleaning Character">
         </div>
     </div>
 
-     <footer class="footer">
+    <footer class="footer">
         <div class="footer-container">
             <div class="footer-left">
                 <h2 class="footer-title">Cabang Rapiin</h2>

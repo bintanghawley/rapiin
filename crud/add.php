@@ -27,44 +27,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Data</title>
     <link rel="stylesheet" href="data.css">
 </head>
+
 <body>
     <h1>Tambah Data Pengguna</h1>
 
-        <form method="POST">
-            <div class="form">
-                <label>Nama Lengkap</label>
-                <input type="text" name="nama_pengguna" required placeholder="Masukkan nama lengkap">
+    <form method="POST">
+        <div class="form">
+            <label>Nama Lengkap</label>
+            <input type="text" name="nama_pengguna" required placeholder="Masukkan nama lengkap">
 
-                <label>Email</label>
-                <input type="email" name="email" required placeholder="Masukkan email">
+            <label>Email</label>
+            <input type="email" name="email" required placeholder="Masukkan email">
 
-                <label>Password</label>
-                <input type="text" name="password" required placeholder="Masukkan password">
+            <label>Password</label>
+            <input type="text" name="password" required placeholder="Masukkan password">
 
-                <label>Jenis Kelamin</label>
-                <select name="jenis_kelamin" required>
-                    <option value="" disabled selected>Pilih jenis kelamin</option>
-                    <option value="Laki-laki">Laki-laki</option>
-                    <option value="Perempuan">Perempuan</option>
-                </select>
+            <label>Jenis Kelamin</label>
+            <select name="jenis_kelamin" required>
+                <option value="" disabled selected>Pilih jenis kelamin</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+            </select>
 
-                <label>Peran</label>
-                <select name="peran" required>
-                    <option value="" disabled selected>Pilih peran</option>
-                    <option value="Admin">Admin</option>
-                    <option value="Karyawan">Karyawan</option>
-                    <option value="Pelanggan">Pelanggan</option>
-                </select>
-            </div>
+            <label>Peran</label>
+            <select name="peran" required>
+                <option value="" disabled selected>Pilih peran</option>
+                <option value="Admin">Admin</option>
+                <option value="Karyawan">Karyawan</option>
+                <option value="Pelanggan">Pelanggan</option>
+            </select>
+        </div>
 
-            <a class="button" href="admin_panel.php">Kembali</a>
-            <button type="submit" id="button">Tambah</button>
-        </form>
+        <div class="button-group">
+            <a class="button-back" href="admin_panel.php">Kembali</a>
+            <button type="submit" class="button-submit">Tambah</button>
+        </div>
+
+    </form>
 </body>
+
 </html>

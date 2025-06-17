@@ -1,0 +1,130 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+    padding: 20px;
+}
+
+form {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+    margin: 40px auto 80px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #222;
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+}
+
+.layanan-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.layanan-box label {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+}
+
+.layanan-box .harga {
+    width: 100px;
+    text-align: right;
+    color: #333;
+}
+
+.layanan-box input[type="number"] {
+    width: 60px;
+    padding: 6px;
+}
+
+form input[type="text"],
+form input[type="file"],
+form select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="file"]:focus,
+form select:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+#total-harga {
+    font-size: 18px;
+    color: #333;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+form img {
+    margin-top: 10px;
+    max-width: 200px;
+    display: block;
+}
+
+.button-group {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.button-submit,
+.button-back {
+    text-decoration: none;
+    padding: 10px 20px;
+    font-size: 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    color: white;
+}
+
+.button-submit {
+    background-color: #007bff;
+}
+
+.button-submit:hover {
+    background-color: #0056b3;
+}
+
+.button-back {
+    background-color: #6c757d;
+    display: inline-block;
+    text-align: center;
+}
+
+.button-back:hover {
+    background-color: #5a6268;
+}

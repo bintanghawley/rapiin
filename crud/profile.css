@@ -57,39 +57,61 @@ html {
     background-color: #334155;
 }
 
-.main-content {
+.profile-container {
     flex: 1;
     padding: 40px;
-    background-color: #f2f4f8;
-    max-width: 1200px;
-}
-
-.profile-container {
-    max-width: 600px;
-    margin: auto;
+    height: 530px;;
+    max-width: 800px;
+    margin: 40px auto;
     background-color: white;
-    padding: 30px;
     border-radius: 10px;
     box-shadow: 0 0 10px rgba(0,0,0,0.3);
 }
 
 h2 {
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
     color: #1e293b;
+    font-size: 24px;
 }
 
 .profile-info {
     display: grid;
     grid-template-columns: 150px 1fr;
-    gap: 12px 20px;
+    gap: 15px 20px;
+    padding: 20px;
 }
 
 .label {
-    font-weight: bold;
-    color: #555;
+    font-weight: 600;
+    color: #4a5568;
+    padding: 8px 0;
 }
 
 .value {
-    color: #333;
+    color: #2d3748;
+    padding: 8px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.button {
+    text-decoration: none;
+    padding: 10px 18px;
+    font-size: 15px;
+    color: white;
+    background-color: #007bff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.button:hover {
+    background-color: #0056b3;
 }
